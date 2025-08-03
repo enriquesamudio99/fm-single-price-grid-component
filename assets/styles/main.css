@@ -1,0 +1,274 @@
+@import url('https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200..800;1,200..800&display=swap');
+
+:root {
+  /* Font Families */
+  --ff-karla: 'Karla', sans-serif;
+
+  /* Colors */
+  --clr-white: #FFFFFF;
+  --clr-gray-500: #9AA7BE;
+  --clr-teal-100: #E6EFF5;
+  --clr-teal-400: #4ABFBD;
+  --clr-teal-500: #2AB3B1;
+  --clr-green-400: hsl(71, 73%, 54%);
+
+  /* Text Presets */
+  --txt-preset-1: 700 2rem / 1.15 var(--ff-karla);
+  --txt-preset-2: 700 1.5rem / 1.15 var(--ff-karla);
+  --txt-preset-3: 700 1.125rem / 1.15 var(--ff-karla);
+  --txt-preset-4-bold: 700 1rem / 1.45 var(--ff-karla);
+  --txt-preset-4-regular: 400 1rem / 1.65 var(--ff-karla);
+  --txt-preset-5-regular: 400 .875rem / 1.45 var(--ff-karla);
+}
+
+/* Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -moz-text-size-adjust: none;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+}
+
+html,
+body {
+  position: relative;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin-block-end: 0;
+}
+
+ul[role='list'],
+ol[role='list'] {
+  list-style: none;
+}
+
+body {
+  min-height: 100vh;
+  font-size: 1rem;
+  line-height: 1.5;
+  font: var(--txt-preset-4-regular);
+  background: var(--clr-teal-100);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+button,
+input,
+label {
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+a:not([class]) {
+  text-decoration-skip-ink: auto;
+  color: currentColor;
+}
+
+img,
+picture {
+  max-width: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+input,
+button,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+  background-color: none;
+  border: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+textarea:not([rows]) {
+  min-height: 10em;
+}
+
+:target {
+  scroll-margin-block: 5ex;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  background-color: none;
+}
+
+/* End Reset */
+
+/* Globals */
+.container {
+  width: calc(100% - 4rem);
+}
+
+@media (min-width: 40rem) {
+  .container {
+    max-width: 39.6875rem;
+  }
+}
+
+/* End Globals */
+.main {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  overflow: hidden;
+  margin: 2rem 0;
+  background: var(--clr-white);
+  border-radius: .5rem;
+  box-shadow: 0 .9375rem 1.875rem rgba(0, 81, 171, .15);
+}
+
+.card__container {
+  display: flex;
+  flex-direction: column;
+}
+
+.card__bottom {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 40rem) {
+  .card__bottom {
+    flex-direction: row;
+  }
+}
+
+.card__join {
+  padding: 2.125rem 2.2813rem;
+}
+
+@media (min-width: 40rem) {
+  .card__join {
+    padding: 2.5rem 2.5rem 2.6875rem;
+  }
+}
+
+.card__join-title {
+  font: var(--txt-preset-2);
+  letter-spacing: -.0156rem;
+  color: var(--clr-teal-500);
+}
+
+.card__join-subtitle {
+  margin-top: 1.5rem;
+  font: var(--txt-preset-3);
+  letter-spacing: -.0156rem;
+  color: var(--clr-green-400);
+}
+
+.card__join-text {
+  margin-top: .5rem;
+  letter-spacing: -0.0313rem;
+  color: var(--clr-gray-500);
+}
+
+.card__subscribe {
+  padding: 1.5rem 2.2813rem;
+  background-color: var(--clr-teal-500);
+  color: var(--clr-white);
+}
+
+@media (min-width: 40rem) {
+  .card__subscribe {
+    padding: 2.5625rem 2.5rem;
+    flex: 1;
+  }
+}
+
+.card__subscribe-title {
+  font: var(--txt-preset-3);
+  letter-spacing: -.0156rem;
+}
+
+.card__subscribe-price {
+  margin-top: 1rem;
+  font: var(--txt-preset-1);
+  letter-spacing: -0.025rem;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.card__subscribe-price-span {
+  font: var(--txt-preset-4-regular);
+  letter-spacing: -0.0313rem;
+  opacity: .5;
+}
+
+.card__subscribe-text {
+  font: var(--txt-preset-4-regular);
+  letter-spacing: -0.0313rem;
+}
+
+.card__subscribe-button {
+  width: 100%;
+  margin-top: 1.8125rem;
+  font: var(--txt-preset-4-bold);
+  padding: .7813rem 1.5rem;
+  border-radius: .3125rem;
+  background-color: var(--clr-green-400);
+  color: var(--clr-white);
+  box-shadow: 0 .625rem .625rem rgba(0, 0, 0, .0937);
+}
+
+.card__why-us {
+  padding: 1.5rem 2.2813rem;
+  background-color: var(--clr-teal-400);
+  color: var(--clr-white);
+}
+
+@media (min-width: 40rem) {
+  .card__why-us {
+    padding: 2.5625rem 2.5rem;
+    flex: 1;
+  }
+}
+
+.card__why-us-title {
+  font: var(--txt-preset-3);
+  letter-spacing: -.0156rem;
+}
+
+.card__why-us-list {
+  margin-top: 1rem;
+  list-style: none;
+}
+
+.card__why-us-item {
+  font: var(--txt-preset-5-regular);
+  opacity: .75;
+}
